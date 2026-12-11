@@ -1,173 +1,155 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#059669">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>EcoMahalla — Super-App</title>
-    <link rel="manifest" href="manifest.json">
-    <script src="https://telegram.org"></script>
-    <style>
-        :root { --primary: #10b981; --dark: #064e3b; --gold: #f59e0b; --bg: #f3f4f6; }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background: var(--bg); color: #1f2937; padding-bottom: 85px; }
-
-        .afisha-banner {
-            background: linear-gradient(90deg, #f59e0b, #d97706);
-            color: #fff; padding: 8px 14px; font-size: 12px;
-            display: flex; justify-content: space-between; align-items: center;
-            cursor: pointer; font-weight: 600;
-        }
-        .afisha-tag { background: rgba(0,0,0,0.25); padding: 2px 6px; border-radius: 6px; font-size: 10px; margin-right: 6px; }
-
-        .header {
-            background: linear-gradient(135deg, #059669 0%, #064e3b 100%);
-            color: white; padding: 14px 16px 20px;
-            border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
-            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
-        }
-        .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .mfy-pill { background: rgba(255,255,255,0.18); padding: 5px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
-        .role-switch { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: none; }
-        .role-switch::-webkit-scrollbar { display: none; }
-        .r-btn {
-            background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
-            color: white; padding: 6px 11px; border-radius: 18px; font-size: 11px;
-            white-space: nowrap; cursor: pointer; font-weight: 600;
-        }
-        .r-btn.active { background: #fbbf24; color: #064e3b; border-color: #fbbf24; }
-
-        .bal-card {
-            background: rgba(255,255,255,0.14); backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.2); padding: 14px; border-radius: 18px;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .bal-num { font-size: 26px; font-weight: 800; }
-
-        .container { padding: 14px; }
-        .section { display: none; }
-        .section.active { display: block; animation: fade 0.2s ease; }
-        @keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-
-        .card { background: white; border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
-        .card-h { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-
-        .pill-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; scrollbar-width: none; }
-        .p-tab {
-            background: #e5e7eb; border: none; padding: 7px 12px; border-radius: 12px;
-            font-size: 12px; font-weight: 600; color: #374151; white-space: nowrap; cursor: pointer;
-        }
-        .p-tab.active { background: #059669; color: white; }
-
-        input, select, textarea {
-            width: 100%; padding: 11px; border: 1.5px solid #d1d5db; border-radius: 12px;
-            font-size: 14px; margin-top: 6px; outline: none; background: white;
-        }
-        .btn {
-            width: 100%; padding: 13px; border: none; border-radius: 14px;
-            background: linear-gradient(135deg, #10b981, #059669); color: white;
-            font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 10px;
-        }
-        .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); }
-        .btn-red { background: linear-gradient(135deg, #ef4444, #dc2626); }
-        .btn-dark { background: #1f2937; }
-        .btn-sm { width: auto; padding: 7px 12px; font-size: 12px; margin-top: 0; }
-
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .w-item { border: 2px solid #e5e7eb; border-radius: 14px; padding: 10px; text-align: center; cursor: pointer; }
-        .w-item.selected { border-color: #10b981; background: #ecfdf5; }
-
-        .tarif-card { border: 2px solid #e5e7eb; border-radius: 14px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
-        .tarif-card.active-tarif { border-color: #f59e0b; background: #fffbeb; }
-
-        .pin-box {
-            background: #fffbeb; border-left: 4px solid #f59e0b; padding: 10px;
-            border-radius: 10px; margin-bottom: 10px; font-size: 12px;
-        }
-
-        .issue-card { border: 1px solid #e5e7eb; border-radius: 14px; padding: 12px; margin-bottom: 10px; background: #f9fafb; }
-        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 10px; text-align: center; }
-        .step { padding: 6px 2px; border-radius: 8px; font-size: 10px; font-weight: 700; background: #e5e7eb; color: #6b7280; }
-        .step.done { background: #10b981; color: white; }
-        .step.current { background: #f59e0b; color: white; }
-
-        .chat-box { max-height: 200px; overflow-y: auto; background: #f9fafb; padding: 10px; border-radius: 12px; border: 1px solid #e5e7eb; }
-        .msg { background: white; padding: 8px 12px; border-radius: 12px; margin-bottom: 8px; font-size: 13px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-        .msg.me { background: #ecfdf5; border-left: 3px solid #10b981; }
-
-        .id-badge-card {
-            background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
-            color: white; border-radius: 18px; padding: 16px;
-            border: 2px solid #fbbf24; margin-bottom: 14px;
-        }
-        .cert-box {
-            border: 3px double #f59e0b; background: linear-gradient(135deg, #fffbeb, #fef3c7);
-            padding: 16px; border-radius: 16px; text-align: center; color: #78350f;
-        }
-        .top10-row {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 9px 10px; border-radius: 12px; margin-bottom: 6px; font-size: 13px;
-            background: #f9fafb; border: 1px solid #e5e7eb;
-        }
-        .top10-row.gold { background: #fffbeb; border-color: #fbbf24; }
-
-        .nav {
-            position: fixed; bottom: 0; left: 0; right: 0; background: white;
-            display: flex; justify-content: space-around; padding: 8px 0 12px;
-            border-top: 1px solid #e5e7eb; z-index: 99;
-        }
-        .nav-b { background: none; border: none; color: #6b7280; font-size: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
-        .nav-b.active { color: #059669; font-weight: 700; }
-
-        .pop {
-            position: fixed; top: 35%; left: 50%; transform: translate(-50%, -50%);
-            background: #064e3b; color: #fbbf24; padding: 14px 22px; border-radius: 18px;
-            font-weight: 800; z-index: 999; box-shadow: 0 10px 25px rgba(0,0,0,0.3); text-align: center;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#059669">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>EcoMahalla</title>
+<link rel="manifest" href="manifest.json">
+<script src="https://telegram.org"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#f3f4f6;color:#1f2937;padding-bottom:82px}
+.afisha{background:linear-gradient(90deg,#f59e0b,#d97706);color:#fff;padding:8px 14px;font-size:12px;display:flex;justify-content:space-between;align-items:center;font-weight:600;cursor:pointer}
+.atag{background:rgba(0,0,0,.25);padding:2px 6px;border-radius:6px;font-size:10px;margin-right:6px}
+.hdr{background:linear-gradient(135deg,#059669,#064e3b);color:#fff;padding:14px 16px 20px;border-radius:0 0 26px 26px;box-shadow:0 8px 20px rgba(5,150,105,.25)}
+.trow{display:flex;justify-content:space-between;margin-bottom:10px}
+.pill{background:rgba(255,255,255,.18);padding:5px 10px;border-radius:12px;font-size:11px;font-weight:600}
+.rsw{display:flex;gap:5px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.rsw::-webkit-scrollbar{display:none}
+.rb{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:6px 11px;border-radius:18px;font-size:11px;white-space:nowrap;font-weight:600;cursor:pointer}
+.rb.act{background:#fbbf24;color:#064e3b;border-color:#fbbf24}
+.bcard{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:14px;border-radius:18px;display:flex;justify-content:space-between;align-items:center}
+.bnum{font-size:26px;font-weight:800}
+.cnt{padding:14px}
+.sec{display:none}
+.sec.act{display:block}
+.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.ch{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.ptabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}
+.ptab{background:#e5e7eb;border:none;padding:7px 12px;border-radius:12px;font-size:12px;font-weight:600;color:#374151;white-space:nowrap;cursor:pointer}
+.ptab.act{background:#059669;color:#fff}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid #d1d5db;border-radius:12px;font-size:14px;margin-top:6px;background:#fff}
+.btn{width:100%;padding:13px;border:none;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+.bgold{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.bred{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.bdark{background:#1f2937}
+.bsm{width:auto;padding:7px 12px;font-size:12px;margin-top:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wi{border:2px solid #e5e7eb;border-radius:14px;padding:10px;text-align:center;cursor:pointer}
+.wi.sel{border-color:#10b981;background:#ecfdf5}
+.tc{border:2px solid #e5e7eb;border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer}
+.tc.atc{border-color:#f59e0b;background:#fffbeb}
+.pin{background:#fffbeb;border-left:4px solid #f59e0b;padding:10px;border-radius:10px;margin-bottom:10px;font-size:12px}
+.ic{border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin-bottom:10px;background:#f9fafb}
+.stps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;text-align:center}
+.stp{padding:6px 2px;border-radius:8px;font-size:10px;font-weight:700;background:#e5e7eb;color:#6b7280}
+.stp.dn{background:#10b981;color:#fff}
+.stp.cr{background:#f59e0b;color:#fff}
+.cbox{max-height:190px;overflow-y:auto;background:#f9fafb;padding:10px;border-radius:12px;border:1px solid #e5e7eb}
+.msg{background:#fff;padding:8px 12px;border-radius:12px;margin-bottom:8px;font-size:13px}
+.msg.me{background:#ecfdf5;border-left:3px solid #10b981}
+.idb{background:linear-gradient(135deg,#064e3b,#047857);color:#fff;border-radius:18px;padding:16px;border:2px solid #fbbf24;margin-bottom:14px}
+.t10{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:12px;margin-bottom:6px;font-size:13px;background:#f9fafb;border:1px solid #e5e7eb}
+.t10.g{background:#fffbeb;border-color:#fbbf24}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 12px;border-top:1px solid #e5e7eb;z-index:99}
+.nb{background:none;border:none;color:#6b7280;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.nb.act{color:#059669;font-weight:700}
+.pop{position:fixed;top:35%;left:50%;transform:translate(-50%,-50%);background:#064e3b;color:#fbbf24;padding:14px 22px;border-radius:18px;font-weight:800;z-index:999;box-shadow:0 10px 25px rgba(0,0,0,.3);text-align:center}
+</style>
 </head>
 <body>
 
-<!-- TOP HOMIY AFISHA -->
-<div class="afisha-banner" onclick="pop('📢 Homiy kanali ochildi: @BarakaMarket_Sam')">
-    <div><span class="afisha-tag">👑 HOMIY</span><span id="afishaText">«Baraka Market» — Eko-tanga bilan 15% chegirma!</span></div>
-    <span>Ochish ➔</span>
+<div class="afisha" onclick="pop('📢 Homiy kanali: @BarakaMarket_Sam')">
+<div><span class="atag">👑 HOMIY</span><span id="afTxt">«Baraka Market» — Eko-tanga bilan 15% chegirma!</span></div>
+<span>Ochish ➔</span>
 </div>
 
-<div class="header">
-    <div class="top-row">
-        <span class="mfy-pill" id="headerMfy">📍 Samarqand • Qorasuv MFY</span>
-        <span class="mfy-pill">ID: #EM-2026-84</span>
-    </div>
-
-    <div class="role-switch">
-        <button class="r-btn active" onclick="switchMode('citizen', this)">👤 Aholi</button>
-        <button class="r-btn" onclick="switchMode('bizAccount', this)">💼 Tadbirkor</button>
-        <button class="r-btn" onclick="switchMode('vol', this)">🙋‍♀️ Volontyor</button>
-        <button class="r-btn" onclick="switchMode('staff', this)">🏛 Mahalla Yettiligi</button>
-        <button class="r-btn" onclick="switchMode('investor', this)">💰 Biznes-Model</button>
-    </div>
-
-    <div class="bal-card">
-        <div>
-            <div style="font-size: 12px; opacity: 0.85;" id="headerName">Ra’no Tangirova</div>
-            <div class="bal-num"><span id="balVal">145</span> <span style="font-size: 15px;">🪙 tanga</span></div>
-            <div style="font-size: 11px; opacity: 0.9;">1 tanga = 100 so‘m • ✅ Tasdiqlangan</div>
-        </div>
-        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 10px; border-radius: 14px;">
-            <div style="font-size: 24px;">🏆</div>
-            <div style="font-size: 10px; font-weight: 700;">1-o‘rin xonadon</div>
-        </div>
-    </div>
+<div class="hdr">
+<div class="trow">
+<span class="pill" id="hMfy">📍 Samarqand • Qorasuv MFY</span>
+<span class="pill">ID: #EM-2026-84</span>
+</div>
+<div class="rsw">
+<button class="rb act" onclick="swM('cit',this)">👤 Aholi</button>
+<button class="rb" onclick="swM('biz',this)">💼 Tadbirkor</button>
+<button class="rb" onclick="swM('vol',this)">🙋‍♀️ Volontyor</button>
+<button class="rb" onclick="swM('stf',this)">🏛 Mahalla Yettiligi</button>
+<button class="rb" onclick="swM('inv',this)">💰 Biznes-Model</button>
+</div>
+<div class="bcard">
+<div>
+<div style="font-size:12px;opacity:.85" id="hName">Ra’no Tangirova</div>
+<div class="bnum"><span id="bVal">145</span> <span style="font-size:15px">🪙 tanga</span></div>
+<div style="font-size:11px;opacity:.9">1 tanga = 100 so‘m • ✅ Tasdiqlangan</div>
+</div>
+<div style="text-align:center;background:rgba(255,255,255,.15);padding:10px;border-radius:14px">
+<div style="font-size:24px">🏆</div>
+<div style="font-size:10px;font-weight:700">1-o‘rin xonadon</div>
+</div>
+</div>
 </div>
 
-<!-- 1. AHOLI ILOVASI -->
-<div id="mode-citizen" class="container">
-    <!-- CHIQINDI -->
-    <div id="sec-eco" class="section active">
-        <div class="card">
-            <div class="card-h"><span>♻️ Kuryer chaqirish va Kalkulyator</span><span style="font-size:11px;color:#059669;">2FA Himoya</span></div>
-            <div class="grid-2">
-                <div class="w-item selected" onclick="pickWaste(this, 15)"><div style="font-size:22px;">🧴</div><b>Plastik</b><div style="font-size:11px;color:#059669;">15 tanga/kg</div></div>
-                <div class="w-item" onclick="pickWaste(this, 10)"><div style="font-size:22px;">📦</div><b>Qog‘oz</b><div style="font-size:11px;color:#059669;">10 tanga/kg</div></div>
+<!-- 1. AHOLI -->
+<div id="m-cit" class="cnt">
+<div id="s-eco" class="sec act">
+<div class="card">
+<div class="ch"><span>♻️ Kuryer chaqirish va Kalkulyator</span><span style="font-size:11px;color:#059669">2FA Himoya</span></div>
+<div class="g2">
+<div class="wi sel" onclick="pkW(this,15)"><div style="font-size:22px">🧴</div><b>Plastik</b><div style="font-size:11px;color:#059669">15 tanga/kg</div></div>
+<div class="wi" onclick="pkW(this,10)"><div style="font-size:22px">📦</div><b>Qog‘oz</b><div style="font-size:11px;color:#059669">10 tanga/kg</div></div>
+<div class="wi" onclick="pkW(this,40)"><div style="font-size:22px">🥫</div><b>Metall</b><div style="font-size:11px;color:#059669">40 tanga/kg</div></div>
+<div class="wi" onclick="pkW(this,6)"><div style="font-size:22px">🍾</div><b>Shisha</b><div style="font-size:11px;color:#059669">6 tanga/kg</div></div>
+</div>
+<label style="display:flex;align-items:center;gap:8px;background:#ecfdf5;padding:9px;border-radius:10px;margin-top:10px;font-size:12px">
+<input type="checkbox" id="cChk" style="width:16px;height:16px;margin:0" checked onchange="cEst()">
+<span><b>Siqilgan qadoq (+20% bonus)</b></span>
+</label>
+<input type="number" id="kIn" value="2" min="0.5" step="0.5" oninput="cEst()" placeholder="Vazn (kg)">
+<div style="display:flex;justify-content:space-between;margin-top:10px;font-size:14px">
+<span>Hisoblangan keshbek:</span><b style="color:#059669" id="eVal">36 🪙 tanga</b>
+</div>
+<button class="btn" onclick="ordC()">🚚 Eko-Kuryer chaqirish</button>
+<div id="oBox" style="display:none;margin-top:10px;padding:12px;background:#ecfdf5;border:2px dashed #10b981;border-radius:12px;text-align:center">
+<div style="font-size:12px">Kuryer uchun 2FA kod:</div>
+<div style="font-size:28px;font-weight:800;letter-spacing:5px;color:#047857" id="c2fa">8492</div>
+<button class="btn bsm" onclick="donOrd()">✅ Demo: Kuryer tasdiqladi (+tanga)</button>
+</div>
+</div>
+</div>
+
+<div id="s-iss" class="sec">
+<div class="card">
+<div class="ch"><span>🚨 Muammo haqida xabar berish</span></div>
+<select id="iCat">
+<option value="Chiqindi va obodonlashtirish">♻️ Chiqindi va obodonlashtirish</option>
+<option value="Elektr / Suv / Gaz muammosi">💡 Elektr / Suv / Gaz muammosi</option>
+<option value="Yo‘l va pod’ezd ta’miri">🏢 Yo‘l va pod’ezd ta’miri</option>
+</select>
+<textarea id="iTxt" rows="2" placeholder="Muammoni yozing..."></textarea>
+<button class="btn bred" onclick="subI()">📤 Mas’ullarga yuborish (GPS + Foto)</button>
+</div>
+<div class="card">
+<div class="ch"><span>📋 Murojaatlar holati (4 bosqich)</span></div>
+<div id="iList"></div>
+</div>
+</div>
+
+<div id="s-ehs" class="sec">
+<div class="card">
+<div class="ch"><span>💛 Ehson — «Yashil Saxovat»</span><span style="font-size:11px;color:#059669">Raqamli mahalla</span></div>
+<p style="font-size:13px;color:#4b5563;margin-bottom:10px">Tangalaringizni mahalladagi <b>«Temir»</b> va <b>«Ayollar daftari»</b>dagi ehtiyojmand oilalarga ehson qiling.</p>
+<div style="background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:12px;margin-bottom:10px">
+<div style="font-size:12px;font-weight:700;color:#92400e">🎯 Mahalla ehson fondi: <span id="ePool">850</span> 🪙 tanga</div>
+<div style="font-size:11px;color:#78350f;margin-top:4px">✅ Ushbu oyda 18 ta oilaga oziq-ovqat yetkazildi</div>
+</div>
+<div class="g2">
+<button class="btn bgold" style="margin:0" onclick="mkE(10)">💛 10 🪙 ehson</button>
+<button class="btn bgold" style="margin:0" onclick="mkE(50)">💛 50 🪙 ehson</button>
+</div>
+</div>
+<div class="card">
+<div class="ch"><span>🛒 Do‘konda QR-to‘lov</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><b>«Baraka» Marketi</b><div style="font-size:11px;color:#6b7280">Non, sut, yog‘ xaridi</div></div>
