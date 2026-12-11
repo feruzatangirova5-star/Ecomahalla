@@ -1,0 +1,15 @@
+{
+  "name": "EcoMahalla — Super-App",
+  "short_name": "EcoMahalla",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#059669",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
