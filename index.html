@@ -23,6 +23,8 @@ body{background:#f3f4f6;color:#1f2937;padding-bottom:85px}
 .bcard{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:14px;border-radius:18px;display:flex;justify-content:space-between;align-items:center}
 .bnum{font-size:26px;font-weight:800}
 .cnt{padding:14px}
+.role-view{display:none}
+.role-view.act{display:block}
 .sec{display:none}
 .sec.act{display:block}
 .card{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
@@ -35,7 +37,18 @@ input,select,textarea{width:100%;padding:11px;border:1.5px solid #d1d5db;border-
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wi{border:2px solid #e5e7eb;border-radius:14px;padding:10px;text-align:center;cursor:pointer}
 .wi.sel{border-color:#10b981;background:#ecfdf5}
-.pop{position:fixed;top:35%;left:50%;transform:translate(-50%,-50%);background:#064e3b;color:#fbbf24;padding:14px 22px;border-radius:18px;font-weight:800;z-index:999;box-shadow:0 10px 25px rgba(0,0,0,.3);text-align:center}
+.ic{border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin-bottom:10px;background:#f9fafb}
+.stps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;text-align:center}
+.stp{padding:6px 2px;border-radius:8px;font-size:10px;font-weight:700;background:#e5e7eb;color:#6b7280}
+.stp.dn{background:#10b981;color:#fff}
+.stp.cr{background:#f59e0b;color:#fff}
+.t10{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:12px;margin-bottom:6px;font-size:13px;background:#f9fafb;border:1px solid #e5e7eb}
+.t10.g{background:#fffbeb;border-color:#fbbf24}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 12px;border-top:1px solid #e5e7eb;z-index:99;box-shadow:0 -4px 12px rgba(0,0,0,.04)}
+.nb{background:none;border:none;color:#6b7280;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex:1}
+.nb span:first-child{font-size:18px}
+.nb.act{color:#059669;font-weight:700}
+.pop{position:fixed;top:35%;left:50%;transform:translate(-50%,-50%);background:#064e3b;color:#fbbf24;padding:14px 22px;border-radius:18px;font-weight:800;z-index:999;box-shadow:0 10px 25px rgba(0,0,0,.3);text-align:center;max-width:85%}
 </style>
 </head>
 <body>
@@ -65,12 +78,13 @@ input,select,textarea{width:100%;padding:11px;border:1.5px solid #d1d5db;border-
     </div>
     <div style="text-align:center;background:rgba(255,255,255,.15);padding:10px;border-radius:14px">
       <div style="font-size:24px">🏆</div>
-      <div style="font-size:10px;font-weight:700">1-o‘rin xonadon</div>
+      <div style="font-size:10px;font-weight:700" id="hBadge">1-o‘rin xonadon</div>
     </div>
   </div>
 </div>
 
-<div id="m-cit" class="cnt">
+<!-- 1. AHOLI -->
+<div id="m-cit" class="cnt role-view act">
   <div id="s-eco" class="sec act">
     <div class="card">
       <div class="ch"><span>♻️ Kuryer chaqirish va Kalkulyator</span><span style="font-size:11px;color:#059669">2FA Himoya</span></div>
@@ -128,64 +142,239 @@ input,select,textarea{width:100%;padding:11px;border:1.5px solid #d1d5db;border-
       </div>
     </div>
   </div>
+
+  <div id="s-mkt" class="sec">
+    <div class="card">
+      <div class="ch"><span>🛍 Eko-Hamkorlar va Chegirmalar</span><span style="font-size:11px;color:#059669">QR kupon</span></div>
+      <div class="t10 g">
+        <div><b>🛒 Baraka Market</b><div style="font-size:11px;color:#6b7280">Oziq-ovqatga 15% chegirma</div></div>
+        <button class="btn bsm bgold" onclick="buyCpn(30,'Baraka Market 15%')">30 🪙</button>
+      </div>
+      <div class="t10">
+        <div><b>💊 Shifo Apteka</b><div style="font-size:11px;color:#6b7280">Vitaminlarga 20% chegirma</div></div>
+        <button class="btn bsm" onclick="buyCpn(25,'Shifo Apteka 20%')">25 🪙</button>
+      </div>
+      <div class="t10">
+        <div><b>🚌 Jamoat transporti</b><div style="font-size:11px;color:#6b7280">ATTO kartaga 2 000 so‘m</div></div>
+        <button class="btn bsm" onclick="buyCpn(20,'ATTO 2000 so‘m')">20 🪙</button>
+      </div>
+    </div>
+  </div>
 </div>
+
+<!-- 2. TADBIRKOR -->
+<div id="m-biz" class="cnt role-view">
+  <div class="card">
+    <div class="ch"><span>💼 Tadbirkor va Qayta ishlovchi kabineti</span><span style="font-size:11px;color:#059669">B2B</span></div>
+    <div class="t10 g"><span>🧴 Plastik (yig‘ilgan)</span><b>420 kg • Tayyor</b></div>
+    <div class="t10"><span>📦 Qog‘oz / Karton</span><b>680 kg • Tayyor</b></div>
+    <div class="t10"><span>🥫 Metall</span><b>115 kg • Tayyor</b></div>
+    <button class="btn" onclick="pop('📦 Partiya bron qilindi! MFY raisiga xabar ketdi.')">🚛 Xomashyo partiyasini sotib olish</button>
+  </div>
+  <div class="card">
+    <div class="ch"><span>📢 Mahalla afishasiga reklama berish</span></div>
+    <input type="text" id="adIn" placeholder="Aksiya matni (masalan: Nonvoyxonada 10% chegirma)">
+    <button class="btn bgold" onclick="setAd()">👑 Afishaga joylash (50 🪙)</button>
+  </div>
+</div>
+
+<!-- 3. VOLONTYOR -->
+<div id="m-vol" class="cnt role-view">
+  <div class="card">
+    <div class="ch"><span>🙋‍♀️ Eko-Kuryer va Volontyor buyurtmalari</span></div>
+    <div class="ic">
+      <div style="display:flex;justify-content:space-between"><b>#104 • Amir Temur ko‘chasi, 14-uy</b><span style="color:#059669;font-weight:700">+15 🪙</span></div>
+      <div style="font-size:12px;color:#4b5563;margin:5px 0">🧴 Plastik • ~3.5 kg (Siqilgan)</div>
+      <input type="number" id="vCode" placeholder="Xonadon bergan 4 xonali 2FA kod">
+      <button class="btn bsm" style="margin-top:8px;width:100%" onclick="pop('✅ 2FA tasdiqlandi! Tanga o‘tkazildi.')">✔️ Qabul qilishni tasdiqlash</button>
+    </div>
+  </div>
+</div>
+
+<!-- 4. MAHALLA YETTILIGI -->
+<div id="m-stf" class="cnt role-view">
+  <div class="card">
+    <div class="ch"><span>🏛 Mahalla Yettiligi Boshqaruv Paneli</span><span style="font-size:11px;color:#059669">Qorasuv MFY</span></div>
+    <div class="g2" style="margin-bottom:10px">
+      <div class="ic" style="margin:0;text-align:center"><b style="font-size:20px;color:#059669">1 215 kg</b><div style="font-size:11px">Oylik chiqindi</div></div>
+      <div class="ic" style="margin:0;text-align:center"><b style="font-size:20px;color:#d97706">94%</b><div style="font-size:11px">Hal etilgan murojaat</div></div>
+    </div>
+    <div id="stfList"></div>
+  </div>
+</div>
+
+<!-- 5. BIZNES-MODEL -->
+<div id="m-inv" class="cnt role-view">
+  <div class="card">
+    <div class="ch"><span>💰 EcoMahalla Biznes-Model va Unit-Ekonomika</span></div>
+    <div class="t10 g"><span>1. B2B Xomashyo marjasi</span><b>15% – 22%</b></div>
+    <div class="t10"><span>2. Mahalliy biznes reklama (Afisha)</span><b>250 000 so‘m/oy</b></div>
+    <div class="t10"><span>3. Hamkorlik keshbek komissiyasi</span><b>5% har tranzaksiyadan</b></div>
+    <div class="t10"><span>4. MFY SaaS litsenziyasi (B2G)</span><b>9 448 ta mahalla</b></div>
+  </div>
+</div>
+
+<!-- PASTKI MENYU (FAKAT AHOLI REJIMIDA) -->
+<nav class="nav" id="botNav">
+  <button class="nb act" onclick="swSec('s-eco',this)"><span>♻️</span><span>Kuryer</span></button>
+  <button class="nb" onclick="swSec('s-iss',this)"><span>🚨</span><span>Muammo</span></button>
+  <button class="nb" onclick="swSec('s-ehs',this)"><span>💛</span><span>Ehson</span></button>
+  <button class="nb" onclick="swSec('s-mkt',this)"><span>🛍</span><span>Chegirmalar</span></button>
+</nav>
 
 <script>
 if (window.Telegram && window.Telegram.WebApp) {
   window.Telegram.WebApp.ready();
+  window.Telegram.WebApp.expand();
 }
+
 let ratePerKg = 15;
+const issues = [
+  { cat: 'Chiqindi va obodonlashtirish', txt: '3-pod’ezd oldidagi konteyner to‘lib qolgan', step: 3 },
+  { cat: 'Elektr / Suv / Gaz muammosi', txt: 'Ko‘cha yoritish chirog‘i yonmayapti', step: 2 }
+];
+
+const rolesMeta = {
+  cit: { name: 'Ra’no Tangirova', badge: '1-o‘rin xonadon', nav: true },
+  biz: { name: '«EcoPlast Sam» MChJ', badge: 'Hamkor zavod', nav: false },
+  vol: { name: 'Jasur Karimov (Kuryer)', badge: '48 ta reys', nav: false },
+  stf: { name: 'Qorasuv MFY Yettiligi', badge: 'Admin panel', nav: false },
+  inv: { name: 'EcoMahalla Pitch Deck', badge: 'Investitsiya', nav: false }
+};
+
+function swM(mode, btn) {
+  document.querySelectorAll('.rb').forEach(b => b.classList.remove('act'));
+  if (btn) btn.classList.add('act');
+  document.querySelectorAll('.role-view').forEach(v => v.classList.remove('act'));
+  const target = document.getElementById('m-' + mode);
+  if (target) target.classList.add('act');
+
+  const meta = rolesMeta[mode];
+  if (meta) {
+    document.getElementById('hName').textContent = meta.name;
+    document.getElementById('hBadge').textContent = meta.badge;
+    document.getElementById('botNav').style.display = meta.nav ? 'flex' : 'none';
+  }
+}
+
+function swSec(secId, btn) {
+  document.querySelectorAll('#m-cit .sec').forEach(s => s.classList.remove('act'));
+  const el = document.getElementById(secId);
+  if (el) el.classList.add('act');
+  document.querySelectorAll('.nb').forEach(n => n.classList.remove('act'));
+  if (btn) btn.classList.add('act');
+}
+
 function pkW(el, rate) {
   document.querySelectorAll('.wi').forEach(x => x.classList.remove('sel'));
   el.classList.add('sel');
   ratePerKg = rate;
   cEst();
 }
+
 function cEst() {
   const kg = parseFloat(document.getElementById('kIn').value) || 0;
   const bonus = document.getElementById('cChk').checked ? 1.2 : 1;
   const total = Math.round(kg * ratePerKg * bonus);
   document.getElementById('eVal').textContent = `${total} 🪙 tanga`;
 }
+
 function pop(txt) {
+  document.querySelectorAll('.pop').forEach(p => p.remove());
   const d = document.createElement('div');
   d.className = 'pop';
   d.textContent = txt;
   document.body.appendChild(d);
-  setTimeout(() => d.remove(), 1800);
+  setTimeout(() => d.remove(), 2000);
 }
-function swM(mode, btn) {
-  document.querySelectorAll('.rb').forEach(b => b.classList.remove('act'));
-  if (btn) btn.classList.add('act');
-  pop(`Rejim: ${mode}`);
-}
+
 function ordC() {
   document.getElementById('c2fa').textContent = String(Math.floor(1000 + Math.random() * 9000));
   document.getElementById('oBox').style.display = 'block';
+  pop('🚚 Kuryer buyurtmasi yaratildi!');
 }
+
 function donOrd() {
   const add = parseInt(document.getElementById('eVal').textContent, 10) || 0;
   const bEl = document.getElementById('bVal');
   bEl.textContent = String((parseInt(bEl.textContent, 10) || 0) + add);
   document.getElementById('oBox').style.display = 'none';
-  pop(`+${add} 🪙 tanga qo‘shildi!`);
+  pop(`+${add} 🪙 tanga balansingizga qo‘shildi!`);
 }
+
+function renderIssues() {
+  const labels = ['1. Qabul', '2. Ko‘rildi', '3. Jarayonda', '4. Hal etildi'];
+  const html = issues.map((item, idx) => {
+    const stps = labels.map((l, i) => {
+      const cls = i + 1 < item.step ? 'dn' : (i + 1 === item.step ? 'cr' : '');
+      return `<div class="stp ${cls}">${l}</div>`;
+    }).join('');
+    return `<div class="ic">
+      <div style="font-size:12px;font-weight:700;color:#059669">${item.cat}</div>
+      <div style="font-size:13px;margin-top:4px">${item.txt}</div>
+      <div class="stps">${stps}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('iList').innerHTML = html;
+
+  const stfHtml = issues.map((item, idx) => `
+    <div class="ic">
+      <div style="font-size:12px;font-weight:700">${item.cat}</div>
+      <div style="font-size:12px;color:#4b5563;margin:4px 0">${item.txt}</div>
+      <button class="btn bsm" onclick="advIssue(${idx})">⏭ Bosqichni oldinga surish (${item.step}/4)</button>
+    </div>
+  `).join('');
+  document.getElementById('stfList').innerHTML = stfHtml;
+}
+
+function advIssue(idx) {
+  if (issues[idx].step < 4) {
+    issues[idx].step++;
+    renderIssues();
+    pop('✅ Murojaat holati yangilandi!');
+  } else {
+    pop('🎉 Bu murojaat allaqachon hal etilgan!');
+  }
+}
+
 function subI() {
+  const cat = document.getElementById('iCat').value;
   const txt = document.getElementById('iTxt').value.trim();
-  if (!txt) return pop('Muammo matnini kiriting!');
+  if (!txt) return pop('⚠️ Muammo matnini kiriting!');
+  issues.unshift({ cat, txt, step: 1 });
   document.getElementById('iTxt').value = '';
-  pop('Murojaat yuborildi!');
+  renderIssues();
+  pop('📤 Murojaat Mas’ullarga yuborildi!');
 }
+
 function mkE(amt) {
   const bEl = document.getElementById('bVal');
   const eEl = document.getElementById('ePool');
   const curB = parseInt(bEl.textContent, 10) || 0;
-  if (curB < amt) return pop('Tanga yetarli emas!');
+  if (curB < amt) return pop('⚠️ Balansda tanga yetarli emas!');
   bEl.textContent = String(curB - amt);
   eEl.textContent = String((parseInt(eEl.textContent, 10) || 0) + amt);
-  pop(`${amt} 🪙 ehson qilindi!`);
+  pop(`💛 Rahmat! ${amt} 🪙 ehson qilindi!`);
 }
+
+function buyCpn(cost, title) {
+  const bEl = document.getElementById('bVal');
+  const curB = parseInt(bEl.textContent, 10) || 0;
+  if (curB < cost) return pop('⚠️ Tanga yetarli emas!');
+  bEl.textContent = String(curB - cost);
+  pop(`🎟 Kupon faollashdi: ${title}`);
+}
+
+function setAd() {
+  const txt = document.getElementById('adIn').value.trim();
+  if (!txt) return pop('⚠️ Aksiya matnini yozing!');
+  document.getElementById('afTxt').textContent = txt;
+  document.getElementById('adIn').value = '';
+  pop('👑 Afisha yangilandi!');
+}
+
 cEst();
+renderIssues();
 </script>
 </body>
-</html>
+  </html>
