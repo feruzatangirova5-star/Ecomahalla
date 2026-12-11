@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>EcoMahalla</title>
 <link rel="manifest" href="manifest.json">
-<script src="https://telegram.org"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{background:#f3f4f6;color:#1f2937;padding-bottom:85px}
@@ -27,9 +27,6 @@ body{background:#f3f4f6;color:#1f2937;padding-bottom:85px}
 .sec.act{display:block}
 .card{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
 .ch{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.ptabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}
-.ptab{background:#e5e7eb;border:none;padding:7px 12px;border-radius:12px;font-size:12px;font-weight:600;color:#374151;white-space:nowrap;cursor:pointer}
-.ptab.act{background:#059669;color:#fff}
 input,select,textarea{width:100%;padding:11px;border:1.5px solid #d1d5db;border-radius:12px;font-size:14px;margin-top:6px;background:#fff}
 .btn{width:100%;padding:13px;border:none;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
 .bgold{background:linear-gradient(135deg,#f59e0b,#d97706)}
@@ -38,118 +35,157 @@ input,select,textarea{width:100%;padding:11px;border:1.5px solid #d1d5db;border-
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wi{border:2px solid #e5e7eb;border-radius:14px;padding:10px;text-align:center;cursor:pointer}
 .wi.sel{border-color:#10b981;background:#ecfdf5}
-.tc{border:2px solid #e5e7eb;border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer}
-.tc.atc{border-color:#f59e0b;background:#fffbeb}
-.pin{background:#fffbeb;border-left:4px solid #f59e0b;padding:10px;border-radius:10px;margin-bottom:10px;font-size:12px}
-.ic{border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin-bottom:10px;background:#f9fafb}
-.stps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;text-align:center}
-.stp{padding:6px 2px;border-radius:8px;font-size:10px;font-weight:700;background:#e5e7eb;color:#6b7280}
-.stp.dn{background:#10b981;color:#fff}
-.stp.cr{background:#f59e0b;color:#fff}
-.cbox{max-height:190px;overflow-y:auto;background:#f9fafb;padding:10px;border-radius:12px;border:1px solid #e5e7eb}
-.msg{background:#fff;padding:8px 12px;border-radius:12px;margin-bottom:8px;font-size:13px}
-.msg.me{background:#ecfdf5;border-left:3px solid #10b981}
-.idb{background:linear-gradient(135deg,#064e3b,#047857);color:#fff;border-radius:18px;padding:16px;border:2px solid #fbbf24;margin-bottom:14px}
-.t10{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:12px;margin-bottom:6px;font-size:13px;background:#f9fafb;border:1px solid #e5e7eb}
-.t10.g{background:#fffbeb;border-color:#fbbf24}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 12px;border-top:1px solid #e5e7eb;z-index:99}
-.nb{background:none;border:none;color:#6b7280;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-.nb.act{color:#059669;font-weight:700}
 .pop{position:fixed;top:35%;left:50%;transform:translate(-50%,-50%);background:#064e3b;color:#fbbf24;padding:14px 22px;border-radius:18px;font-weight:800;z-index:999;box-shadow:0 10px 25px rgba(0,0,0,.3);text-align:center}
 </style>
 </head>
 <body>
 
 <div class="afisha" onclick="pop('📢 Homiy kanali: @BarakaMarket_Sam')">
-<div><span class="atag">👑 HOMIY</span><span id="afTxt">«Baraka Market» — Eko-tanga bilan 15% chegirma!</span></div>
-<span>Ochish ➔</span>
+  <div><span class="atag">👑 HOMIY</span><span id="afTxt">«Baraka Market» — Eko-tanga bilan 15% chegirma!</span></div>
+  <span>Ochish ➔</span>
 </div>
 
 <div class="hdr">
-<div class="trow">
-<span class="pill" id="hMfy">📍 Samarqand • Qorasuv MFY</span>
-<span class="pill">ID: #EM-2026-84</span>
-</div>
-<div class="rsw">
-<button class="rb act" onclick="swM('cit',this)">👤 Aholi</button>
-<button class="rb" onclick="swM('biz',this)">💼 Tadbirkor</button>
-<button class="rb" onclick="swM('vol',this)">🙋‍♀️ Volontyor</button>
-<button class="rb" onclick="swM('stf',this)">🏛 Mahalla Yettiligi</button>
-<button class="rb" onclick="swM('inv',this)">💰 Biznes-Model</button>
-</div>
-<div class="bcard">
-<div>
-<div style="font-size:12px;opacity:.85" id="hName">Ra’no Tangirova</div>
-<div class="bnum"><span id="bVal">145</span> <span style="font-size:15px">🪙 tanga</span></div>
-<div style="font-size:11px;opacity:.9">1 tanga = 100 so‘m • ✅ Tasdiqlangan</div>
-</div>
-<div style="text-align:center;background:rgba(255,255,255,.15);padding:10px;border-radius:14px">
-<div style="font-size:24px">🏆</div>
-<div style="font-size:10px;font-weight:700">1-o‘rin xonadon</div>
-</div>
-</div>
+  <div class="trow">
+    <span class="pill" id="hMfy">📍 Samarqand • Qorasuv MFY</span>
+    <span class="pill">ID: #EM-2026-84</span>
+  </div>
+  <div class="rsw">
+    <button class="rb act" onclick="swM('cit',this)">👤 Aholi</button>
+    <button class="rb" onclick="swM('biz',this)">💼 Tadbirkor</button>
+    <button class="rb" onclick="swM('vol',this)">🙋‍♀️ Volontyor</button>
+    <button class="rb" onclick="swM('stf',this)">🏛 Mahalla Yettiligi</button>
+    <button class="rb" onclick="swM('inv',this)">💰 Biznes-Model</button>
+  </div>
+  <div class="bcard">
+    <div>
+      <div style="font-size:12px;opacity:.85" id="hName">Ra’no Tangirova</div>
+      <div class="bnum"><span id="bVal">145</span> <span style="font-size:15px">🪙 tanga</span></div>
+      <div style="font-size:11px;opacity:.9">1 tanga = 100 so‘m • ✅ Tasdiqlangan</div>
+    </div>
+    <div style="text-align:center;background:rgba(255,255,255,.15);padding:10px;border-radius:14px">
+      <div style="font-size:24px">🏆</div>
+      <div style="font-size:10px;font-weight:700">1-o‘rin xonadon</div>
+    </div>
+  </div>
 </div>
 
-<!-- 1. AHOLI -->
 <div id="m-cit" class="cnt">
-<div id="s-eco" class="sec act">
-<div class="card">
-<div class="ch"><span>♻️ Kuryer chaqirish va Kalkulyator</span><span style="font-size:11px;color:#059669">2FA Himoya</span></div>
-<div class="g2">
-<div class="wi sel" onclick="pkW(this,15)"><div style="font-size:22px">🧴</div><b>Plastik</b><div style="font-size:11px;color:#059669">15 tanga/kg</div></div>
-<div class="wi" onclick="pkW(this,10)"><div style="font-size:22px">📦</div><b>Qog‘oz</b><div style="font-size:11px;color:#059669">10 tanga/kg</div></div>
-<div class="wi" onclick="pkW(this,40)"><div style="font-size:22px">🥫</div><b>Metall</b><div style="font-size:11px;color:#059669">40 tanga/kg</div></div>
-<div class="wi" onclick="pkW(this,6)"><div style="font-size:22px">🍾</div><b>Shisha</b><div style="font-size:11px;color:#059669">6 tanga/kg</div></div>
-</div>
-<label style="display:flex;align-items:center;gap:8px;background:#ecfdf5;padding:9px;border-radius:10px;margin-top:10px;font-size:12px">
-<input type="checkbox" id="cChk" style="width:16px;height:16px;margin:0" checked onchange="cEst()">
-<span><b>Siqilgan qadoq (+20% bonus)</b></span>
-</label>
-<input type="number" id="kIn" value="2" min="0.5" step="0.5" oninput="cEst()" placeholder="Vazn (kg)">
-<div style="display:flex;justify-content:space-between;margin-top:10px;font-size:14px">
-<span>Hisoblangan keshbek:</span><b style="color:#059669" id="eVal">36 🪙 tanga</b>
-</div>
-<button class="btn" onclick="ordC()">🚚 Eko-Kuryer chaqirish</button>
-<div id="oBox" style="display:none;margin-top:10px;padding:12px;background:#ecfdf5;border:2px dashed #10b981;border-radius:12px;text-align:center">
-<div style="font-size:12px">Kuryer uchun 2FA kod:</div>
-<div style="font-size:28px;font-weight:800;letter-spacing:5px;color:#047857" id="c2fa">8492</div>
-<button class="btn bsm" onclick="donOrd()">✅ Demo: Kuryer tasdiqladi (+tanga)</button>
-</div>
-</div>
+  <div id="s-eco" class="sec act">
+    <div class="card">
+      <div class="ch"><span>♻️ Kuryer chaqirish va Kalkulyator</span><span style="font-size:11px;color:#059669">2FA Himoya</span></div>
+      <div class="g2">
+        <div class="wi sel" onclick="pkW(this,15)"><div style="font-size:22px">🧴</div><b>Plastik</b><div style="font-size:11px;color:#059669">15 tanga/kg</div></div>
+        <div class="wi" onclick="pkW(this,10)"><div style="font-size:22px">📦</div><b>Qog‘oz</b><div style="font-size:11px;color:#059669">10 tanga/kg</div></div>
+        <div class="wi" onclick="pkW(this,40)"><div style="font-size:22px">🥫</div><b>Metall</b><div style="font-size:11px;color:#059669">40 tanga/kg</div></div>
+        <div class="wi" onclick="pkW(this,6)"><div style="font-size:22px">🍾</div><b>Shisha</b><div style="font-size:11px;color:#059669">6 tanga/kg</div></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;background:#ecfdf5;padding:9px;border-radius:10px;margin-top:10px;font-size:12px">
+        <input type="checkbox" id="cChk" style="width:16px;height:16px;margin:0" checked onchange="cEst()">
+        <span><b>Siqilgan qadoq (+20% bonus)</b></span>
+      </label>
+      <input type="number" id="kIn" value="2" min="0.5" step="0.5" oninput="cEst()" placeholder="Vazn (kg)">
+      <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:14px">
+        <span>Hisoblangan keshbek:</span><b style="color:#059669" id="eVal">36 🪙 tanga</b>
+      </div>
+      <button class="btn" onclick="ordC()">🚚 Eko-Kuryer chaqirish</button>
+      <div id="oBox" style="display:none;margin-top:10px;padding:12px;background:#ecfdf5;border:2px dashed #10b981;border-radius:12px;text-align:center">
+        <div style="font-size:12px">Kuryer uchun 2FA kod:</div>
+        <div style="font-size:28px;font-weight:800;letter-spacing:5px;color:#047857" id="c2fa">8492</div>
+        <button class="btn bsm" onclick="donOrd()">✅ Demo: Kuryer tasdiqladi (+tanga)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="s-iss" class="sec">
+    <div class="card">
+      <div class="ch"><span>🚨 Muammo haqida xabar berish</span></div>
+      <select id="iCat">
+        <option value="Chiqindi va obodonlashtirish">♻️ Chiqindi va obodonlashtirish</option>
+        <option value="Elektr / Suv / Gaz muammosi">💡 Elektr / Suv / Gaz muammosi</option>
+        <option value="Yo‘l va pod’ezd ta’miri">🏢 Yo‘l va pod’ezd ta’miri</option>
+      </select>
+      <textarea id="iTxt" rows="2" placeholder="Muammoni yozing..."></textarea>
+      <button class="btn bred" onclick="subI()">📤 Mas’ullarga yuborish (GPS + Foto)</button>
+    </div>
+    <div class="card">
+      <div class="ch"><span>📋 Murojaatlar holati (4 bosqich)</span></div>
+      <div id="iList"></div>
+    </div>
+  </div>
+
+  <div id="s-ehs" class="sec">
+    <div class="card">
+      <div class="ch"><span>💛 Ehson — «Yashil Saxovat»</span><span style="font-size:11px;color:#059669">Raqamli mahalla</span></div>
+      <p style="font-size:13px;color:#4b5563;margin-bottom:10px">Tangalaringizni mahalladagi <b>«Temir»</b> va <b>«Ayollar daftari»</b>dagi ehtiyojmand oilalarga ehson qiling.</p>
+      <div style="background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:12px;margin-bottom:10px">
+        <div style="font-size:12px;font-weight:700;color:#92400e">🎯 Mahalla ehson fondi: <span id="ePool">850</span> 🪙 tanga</div>
+        <div style="font-size:11px;color:#78350f;margin-top:4px">✅ Ushbu oyda 18 ta oilaga oziq-ovqat yetkazildi</div>
+      </div>
+      <div class="g2">
+        <button class="btn bgold" style="margin:0" onclick="mkE(10)">💛 10 🪙 ehson</button>
+        <button class="btn bgold" style="margin:0" onclick="mkE(50)">💛 50 🪙 ehson</button>
+      </div>
+    </div>
+  </div>
 </div>
 
-<!-- 2. MUAMMO -->
-<div id="s-iss" class="sec">
-<div class="card">
-<div class="ch"><span>🚨 Muammo haqida xabar berish</span></div>
-<select id="iCat">
-<option value="Chiqindi va obodonlashtirish">♻️ Chiqindi va obodonlashtirish</option>
-<option value="Elektr / Suv / Gaz muammosi">💡 Elektr / Suv / Gaz muammosi</option>
-<option value="Yo‘l va pod’ezd ta’miri">🏢 Yo‘l va pod’ezd ta’miri</option>
-</select>
-<textarea id="iTxt" rows="2" placeholder="Muammoni yozing..."></textarea>
-<button class="btn bred" onclick="subI()">📤 Mas’ullarga yuborish (GPS + Foto)</button>
-</div>
-<div class="card">
-<div class="ch"><span>📋 Murojaatlar holati (4 bosqich)</span></div>
-<div id="iList"></div>
-</div>
-</div>
-
-<!-- 3. EHSON -->
-<div id="s-ehs" class="sec">
-<div class="card">
-<div class="ch"><span>💛 Ehson — «Yashil Saxovat»</span><span style="font-size:11px;color:#059669">Raqamli mahalla</span></div>
-<p style="font-size:13px;color:#4b5563;margin-bottom:10px">Tangalaringizni mahalladagi <b>«Temir»</b> va <b>«Ayollar daftari»</b>dagi ehtiyojmand oilalarga ehson qiling.</p>
-<div style="background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:12px;margin-bottom:10px">
-<div style="font-size:12px;font-weight:700;color:#92400e">🎯 Mahalla ehson fondi: <span id="ePool">850</span> 🪙 tanga</div>
-<div style="font-size:11px;color:#78350f;margin-top:4px">✅ Ushbu oyda 18 ta oilaga oziq-ovqat yetkazildi</div>
-</div>
-<div class="g2">
-<button class="btn bgold" style="margin:0" onclick="mkE(10)">💛 10 🪙 ehson</button>
-<button class="btn bgold" style="margin:0" onclick="mkE(50)">💛 50 🪙 ehson</button>
-</div>
-</div>
-<div class="card">
-<div class="ch"><span>🛒 Do‘konda QR-to‘lov</span></div>
-<div style="display:flex;justify-content:space-between;align-items:center">
+<script>
+if (window.Telegram && window.Telegram.WebApp) {
+  window.Telegram.WebApp.ready();
+}
+let ratePerKg = 15;
+function pkW(el, rate) {
+  document.querySelectorAll('.wi').forEach(x => x.classList.remove('sel'));
+  el.classList.add('sel');
+  ratePerKg = rate;
+  cEst();
+}
+function cEst() {
+  const kg = parseFloat(document.getElementById('kIn').value) || 0;
+  const bonus = document.getElementById('cChk').checked ? 1.2 : 1;
+  const total = Math.round(kg * ratePerKg * bonus);
+  document.getElementById('eVal').textContent = `${total} 🪙 tanga`;
+}
+function pop(txt) {
+  const d = document.createElement('div');
+  d.className = 'pop';
+  d.textContent = txt;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 1800);
+}
+function swM(mode, btn) {
+  document.querySelectorAll('.rb').forEach(b => b.classList.remove('act'));
+  if (btn) btn.classList.add('act');
+  pop(`Rejim: ${mode}`);
+}
+function ordC() {
+  document.getElementById('c2fa').textContent = String(Math.floor(1000 + Math.random() * 9000));
+  document.getElementById('oBox').style.display = 'block';
+}
+function donOrd() {
+  const add = parseInt(document.getElementById('eVal').textContent, 10) || 0;
+  const bEl = document.getElementById('bVal');
+  bEl.textContent = String((parseInt(bEl.textContent, 10) || 0) + add);
+  document.getElementById('oBox').style.display = 'none';
+  pop(`+${add} 🪙 tanga qo‘shildi!`);
+}
+function subI() {
+  const txt = document.getElementById('iTxt').value.trim();
+  if (!txt) return pop('Muammo matnini kiriting!');
+  document.getElementById('iTxt').value = '';
+  pop('Murojaat yuborildi!');
+}
+function mkE(amt) {
+  const bEl = document.getElementById('bVal');
+  const eEl = document.getElementById('ePool');
+  const curB = parseInt(bEl.textContent, 10) || 0;
+  if (curB < amt) return pop('Tanga yetarli emas!');
+  bEl.textContent = String(curB - amt);
+  eEl.textContent = String((parseInt(eEl.textContent, 10) || 0) + amt);
+  pop(`${amt} 🪙 ehson qilindi!`);
+}
+cEst();
+</script>
+</body>
+</html>
